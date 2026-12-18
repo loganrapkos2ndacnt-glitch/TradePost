@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tradepost</title>
+<meta name="description" content="Find electricians, snow plow crews, plumbers, HVAC pros and more. Compare rates and request quotes from local tradespeople.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <button class="logo" data-act="home" aria-label="Tradepost home"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-2-2z"/></svg></i>Tradepost</button>
+    <nav class="nav" aria-label="Main">
+      <button class="btn ghost" data-act="join">Join as a pro</button>
+      <button class="btn primary" data-act="job">Post a job</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <h1>Find a pro.<br>Get it done.</h1>
+    <p class="lead">Electricians, snow plow crews, plumbers and more. Compare rates and request quotes from local trades.</p>
+    <form class="search" id="heroSearch" role="search">
+      <input id="hq" type="search" placeholder="What do you need? e.g. panel upgrade" aria-label="Service">
+      <input id="hz" type="text" inputmode="numeric" maxlength="5" placeholder="ZIP code" aria-label="ZIP code">
+      <button class="btn primary" type="submit">Search</button>
+    </form>
+    <div class="season" id="season"></div>
+  </div>
+</section>
+<div class="stripe" aria-hidden="true"></div>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-h"><h2>Browse by trade</h2></div>
+    <div class="trades" id="trades"></div>
+  </div>
+</section>
+
+<section class="block" id="results" style="padding-top:0">
+  <div class="wrap">
+    <div class="layout">
+      <aside class="filters" id="filters" aria-label="Filters">
+        <div>
+          <h3>Rating</h3>
+          <label class="opt"><input type="radio" name="rate" value="0" checked> Any</label>
+          <label class="opt"><input type="radio" name="rate" value="4"> 4.0 &amp; up</label>
+          <label class="opt"><input type="radio" name="rate" value="4.5"> 4.5 &amp; up</label>
+        </div>
+        <div>
+          <h3>Availability</h3>
+          <label class="opt"><input type="checkbox" id="f-today"> Available today</label>
+          <label class="opt"><input type="checkbox" id="f-emerg"> 24/7 emergency</label>
+        </div>
+        <div>
+          <h3>Trust</h3>
+          <label class="opt"><input type="checkbox" id="f-ver"> License &amp; insurance verified</label>
+        </div>
+        <button class="btn" data-act="clear">Clear filters</button>
+      </aside>
+      <div>
+        <div class="bar">
+          <h2 id="count"></h2>
+          <div class="ctl">
+            <button class="btn" id="ftoggle" data-act="ftoggle" aria-expanded="false" aria-controls="filters">Filters</button>
+            <label class="muted" for="sort" style="font-size:.9rem">Sort</label>
+            <select id="sort">
+              <option value="best">Best match</option>
+              <option value="rating">Highest rated</option>
+              <option value="low">Lowest rate</option>
+              <option value="fast">Fastest reply</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-h"><h2>How it works</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Describe the job</h3><p class="muted">Pick a trade, say what needs doing and when. Or skip the search and post the job for pros to answer.</p></div>
+      <div class="step"><h3>Compare pros</h3><p class="muted">See rates, availability and verified badges side by side, then ask the ones you like for a quote.</p></div>
+      <div class="step"><h3>Hire directly</h3><p class="muted">Pros reply to you by phone or email. Agree on the price in writing and pay the pro directly.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:8px">
+  <div class="wrap trust">
+    <div><h3>Reviewed before listing</h3><p class="muted">We look at every pro before they appear on Tradepost.</p></div>
+    <div><h3>Verified badges</h3><p class="muted">A Verified badge means we checked the pro's license or insurance details.</p></div>
+    <div><h3>Your details stay private</h3><p class="muted">Pros only see your contact details when you send them a request.</p></div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div><h2>Run a trade business?</h2><p>List your services, set your rates and get job requests in your service area.</p></div>
+    <button class="btn primary" data-act="join">Join as a pro</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; Tradepost
+    <nav class="fnav" aria-label="Legal"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="#" data-act="join">Join as a pro</a></nav>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" tabindex="-1">
+    <button class="x" data-act="close" aria-label="Close">&times;</button>
+    <div id="m-body"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>
