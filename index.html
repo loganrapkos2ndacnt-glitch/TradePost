@@ -3,125 +3,241 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tradepost</title>
-<meta name="description" content="Find electricians, snow plow crews, plumbers, HVAC pros and more. Compare rates and request quotes from local tradespeople.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="/style.css">
+<title>Tradepost · Coming soon</title>
+<meta name="description" content="Tradepost connects homeowners with local electricians, snow plow crews, plumbers, HVAC pros and more. Join the early list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* ============================================================
+   ONE THING TO CHANGE: put your email address between the quotes
+   on the line that says FORM_EMAIL further down in this file
+   (search for FORM_EMAIL). Sign-ups will be emailed to you.
+   ============================================================ */
+:root{
+  --bg:#EEF1F3;--surface:#fff;--ink:#12202B;--muted:#55646F;--line:#D3DADF;
+  --accent:#1B4FD8;--accent-ink:#fff;--soft:#E4EBFA;--hivis:#F5D000;
+  --good:#1E7A4C;--err:#B3261E;--hero:#0F1B25;--hero-ink:#F2F6F8;--hero-muted:#A9B8C3;
+  --shadow:0 1px 2px rgba(18,32,43,.08),0 4px 16px rgba(18,32,43,.06);
+  --display:'Barlow Condensed','Arial Narrow',Arial,sans-serif;
+  --body:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+h1,h2,h3{margin:0;font-family:var(--display);line-height:1.05;text-wrap:balance}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin-inline:auto;padding-inline:max(18px,env(safe-area-inset-left,0px))}
+.muted{color:var(--muted)}
+
+header{background:var(--hero);color:var(--hero-ink)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:.02em}
+.logo i{display:grid;place-items:center;width:32px;height:32px;border-radius:7px;background:var(--hivis);color:var(--ink)}
+.pill{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;color:var(--hero-muted)}
+
+.hero{background:var(--hero);color:var(--hero-ink);padding:56px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.hero h1{font-size:clamp(2.8rem,7vw,5rem);font-weight:700;text-transform:uppercase;letter-spacing:.01em}
+.hero h1 span{color:var(--hivis)}
+.lead{margin-top:18px;font-size:1.15rem;color:var(--hero-muted);max-width:34ch}
+.trades{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
+.trades li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:6px 12px;font-weight:500;font-size:.95rem}
+.stripe{height:14px;background:repeating-linear-gradient(-45deg,var(--hivis) 0 18px,var(--ink) 18px 36px)}
+
+.card{background:var(--surface);color:var(--ink);border-radius:12px;box-shadow:var(--shadow);padding:24px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:9px;padding:4px;margin-bottom:20px}
+.tabs button{border:0;background:transparent;border-radius:7px;padding:10px;font-weight:600;cursor:pointer;color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.card h2{font-size:1.7rem}
+.card .sub{margin:6px 0 18px;color:var(--muted)}
+form{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:grid;gap:4px;font-size:.9rem;font-weight:600}
+label small{font-weight:400;color:var(--muted)}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:7px;padding:10px 12px;background:#fff;font-weight:400;font-size:1rem}
+textarea{min-height:76px;resize:vertical}
+.btn{border:0;border-radius:8px;padding:13px 18px;font-weight:600;font-size:1.05rem;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn:disabled{opacity:.6;cursor:default}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.note{font-size:.82rem;color:var(--muted)}
+.err{color:var(--err);font-size:.92rem;font-weight:500}
+.done{text-align:center;padding:24px 4px}
+.done .tick{width:56px;height:56px;border-radius:50%;background:var(--good);color:#fff;display:grid;place-items:center;margin:0 auto 14px;font-size:1.8rem}
+.done h2{margin-bottom:8px}
+
+.block{padding:64px 0}
+.block h2.sec{font-size:2.2rem;margin-bottom:24px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--surface);border-radius:12px;padding:22px;box-shadow:var(--shadow);border-top:4px solid var(--hivis)}
+.step b{display:block;font-family:var(--display);font-size:1rem;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.step h3{font-size:1.4rem;margin-bottom:6px}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.why div{background:var(--soft);border-radius:12px;padding:22px}
+.why h3{font-size:1.4rem;margin-bottom:6px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.9rem}
+
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;gap:32px}
+  .hero{padding:36px 0 48px}
+  .steps,.why{grid-template-columns:1fr}
+}
+@media (max-width:480px){.row{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-<header class="top">
+<header>
   <div class="wrap">
-    <button class="logo" data-act="home" aria-label="Tradepost home"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-2-2z"/></svg></i>Tradepost</button>
-    <nav class="nav" aria-label="Main">
-      <button class="btn ghost" data-act="join">Join as a pro</button>
-      <button class="btn primary" data-act="job">Post a job</button>
-    </nav>
+    <div class="logo"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-2-2z"/></svg></i>Tradepost</div>
+    <span class="pill">Launching soon</span>
   </div>
 </header>
 
 <main>
 <section class="hero">
   <div class="wrap">
-    <h1>Find a pro.<br>Get it done.</h1>
-    <p class="lead">Electricians, snow plow crews, plumbers and more. Compare rates and request quotes from local trades.</p>
-    <form class="search" id="heroSearch" role="search">
-      <input id="hq" type="search" placeholder="What do you need? e.g. panel upgrade" aria-label="Service">
-      <input id="hz" type="text" inputmode="numeric" maxlength="5" placeholder="ZIP code" aria-label="ZIP code">
-      <button class="btn primary" type="submit">Search</button>
-    </form>
-    <div class="season" id="season"></div>
+    <div>
+      <h1>Find a pro.<br><span>Get it done.</span></h1>
+      <p class="lead">Tradepost connects you with local trades you can trust. Compare rates, see who's available, and request quotes in one place.</p>
+      <ul class="trades" aria-label="Trades on Tradepost">
+        <li>Electricians</li><li>Snow plowing</li><li>Plumbers</li><li>HVAC</li><li>Roofing</li><li>Landscaping</li><li>Handyman</li>
+      </ul>
+    </div>
+
+    <div class="card" id="signup">
+      <div class="tabs" role="tablist" aria-label="Sign up as">
+        <button role="tab" id="tab-pro" aria-selected="true" aria-controls="panel-pro">I'm a pro</button>
+        <button role="tab" id="tab-cust" aria-selected="false" aria-controls="panel-cust">I need a pro</button>
+      </div>
+
+      <div id="panel-pro" role="tabpanel" aria-labelledby="tab-pro">
+        <h2>Get early access for your business</h2>
+        <p class="sub">Founding pros list free and get first pick of jobs in their area at launch.</p>
+        <form data-kind="Pro">
+          <div class="row">
+            <label>Your name<input name="name" required autocomplete="name"></label>
+            <label>Business name<input name="business" autocomplete="organization"></label>
+          </div>
+          <div class="row">
+            <label>Trade
+              <select name="trade" required>
+                <option value="">Choose…</option>
+                <option>Electrician</option><option>Snow plowing</option><option>Plumber</option>
+                <option>HVAC</option><option>Roofing</option><option>Landscaping</option>
+                <option>Handyman</option><option>Other</option>
+              </select>
+            </label>
+            <label>ZIP code<input name="zip" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code"></label>
+          </div>
+          <div class="row">
+            <label>Email<input name="email" type="email" required autocomplete="email"></label>
+            <label><span>Phone <small>(optional)</small></span><input name="phone" type="tel" autocomplete="tel"></label>
+          </div>
+          <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="err" role="alert" hidden></p>
+          <button class="btn" type="submit">Join the pro list</button>
+          <p class="note">We'll only use this to contact you about Tradepost. No spam.</p>
+        </form>
+      </div>
+
+      <div id="panel-cust" role="tabpanel" aria-labelledby="tab-cust" hidden>
+        <h2>Be first to know when we launch</h2>
+        <p class="sub">Tell us what you need and where. We'll let you know as soon as pros are available near you.</p>
+        <form data-kind="Customer">
+          <div class="row">
+            <label>Your name<input name="name" required autocomplete="name"></label>
+            <label>ZIP code<input name="zip" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code"></label>
+          </div>
+          <label>Email<input name="email" type="email" required autocomplete="email"></label>
+          <label><span>What do you need help with? <small>(optional)</small></span><textarea name="need" placeholder="e.g. driveway plowing this winter, panel upgrade"></textarea></label>
+          <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="err" role="alert" hidden></p>
+          <button class="btn" type="submit">Notify me</button>
+          <p class="note">We'll only email you about Tradepost launching near you.</p>
+        </form>
+      </div>
+
+      <div class="done" id="done" hidden>
+        <div class="tick" aria-hidden="true">✓</div>
+        <h2>You're on the list</h2>
+        <p class="muted" id="done-msg"></p>
+      </div>
+    </div>
   </div>
 </section>
 <div class="stripe" aria-hidden="true"></div>
 
 <section class="block">
   <div class="wrap">
-    <div class="sec-h"><h2>Browse by trade</h2></div>
-    <div class="trades" id="trades"></div>
-  </div>
-</section>
-
-<section class="block" id="results" style="padding-top:0">
-  <div class="wrap">
-    <div class="layout">
-      <aside class="filters" id="filters" aria-label="Filters">
-        <div>
-          <h3>Rating</h3>
-          <label class="opt"><input type="radio" name="rate" value="0" checked> Any</label>
-          <label class="opt"><input type="radio" name="rate" value="4"> 4.0 &amp; up</label>
-          <label class="opt"><input type="radio" name="rate" value="4.5"> 4.5 &amp; up</label>
-        </div>
-        <div>
-          <h3>Availability</h3>
-          <label class="opt"><input type="checkbox" id="f-today"> Available today</label>
-          <label class="opt"><input type="checkbox" id="f-emerg"> 24/7 emergency</label>
-        </div>
-        <div>
-          <h3>Trust</h3>
-          <label class="opt"><input type="checkbox" id="f-ver"> License &amp; insurance verified</label>
-        </div>
-        <button class="btn" data-act="clear">Clear filters</button>
-      </aside>
-      <div>
-        <div class="bar">
-          <h2 id="count"></h2>
-          <div class="ctl">
-            <button class="btn" id="ftoggle" data-act="ftoggle" aria-expanded="false" aria-controls="filters">Filters</button>
-            <label class="muted" for="sort" style="font-size:.9rem">Sort</label>
-            <select id="sort">
-              <option value="best">Best match</option>
-              <option value="rating">Highest rated</option>
-              <option value="low">Lowest rate</option>
-              <option value="fast">Fastest reply</option>
-            </select>
-          </div>
-        </div>
-        <div class="grid" id="grid"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="block" style="padding-top:8px">
-  <div class="wrap">
-    <div class="sec-h"><h2>How it works</h2></div>
+    <h2 class="sec">How Tradepost will work</h2>
     <div class="steps">
-      <div class="step"><h3>Describe the job</h3><p class="muted">Pick a trade, say what needs doing and when. Or skip the search and post the job for pros to answer.</p></div>
-      <div class="step"><h3>Compare pros</h3><p class="muted">See rates, availability and verified badges side by side, then ask the ones you like for a quote.</p></div>
-      <div class="step"><h3>Hire directly</h3><p class="muted">Pros reply to you by phone or email. Agree on the price in writing and pay the pro directly.</p></div>
+      <div class="step"><b>Step 1</b><h3>Describe the job</h3><p class="muted">Pick a trade, say what needs doing and when, or post the job for pros to answer.</p></div>
+      <div class="step"><b>Step 2</b><h3>Compare pros</h3><p class="muted">See rates and availability side by side, then ask the ones you like for a quote.</p></div>
+      <div class="step"><b>Step 3</b><h3>Hire directly</h3><p class="muted">Pros reply to you by phone or email. Agree on the price and pay the pro directly.</p></div>
     </div>
-  </div>
-</section>
-
-<section class="block" style="padding-top:8px">
-  <div class="wrap trust">
-    <div><h3>Reviewed before listing</h3><p class="muted">We look at every pro before they appear on Tradepost.</p></div>
-    <div><h3>Verified badges</h3><p class="muted">A Verified badge means we checked the pro's license or insurance details.</p></div>
-    <div><h3>Your details stay private</h3><p class="muted">Pros only see your contact details when you send them a request.</p></div>
-  </div>
-</section>
-
-<section class="cta">
-  <div class="wrap">
-    <div><h2>Run a trade business?</h2><p>List your services, set your rates and get job requests in your service area.</p></div>
-    <button class="btn primary" data-act="join">Join as a pro</button>
+    <div class="why">
+      <div><h3>For homeowners</h3><p class="muted">One place to find the right trade fast, from a storm-day plow to a planned remodel.</p></div>
+      <div><h3>For trade businesses</h3><p class="muted">Get job requests in your service area, set your own rates, and keep your customers.</p></div>
+    </div>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="wrap">&copy; Tradepost
-    <nav class="fnav" aria-label="Legal"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="#" data-act="join">Join as a pro</a></nav>
-  </div>
-</footer>
+<footer><div class="wrap">&copy; <span id="yr"></span> Tradepost</div></footer>
 
-<div class="overlay" id="overlay" hidden>
-  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" tabindex="-1">
-    <button class="x" data-act="close" aria-label="Close">&times;</button>
-    <div id="m-body"></div>
-  </div>
-</div>
-<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<script src="/app.js"></script>
+<script>
+// ===== CHANGE THIS: the email address that should receive sign-ups =====
+const FORM_EMAIL = "YOUR-EMAIL@example.com";
+// =====================================================================
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+const tabs = [...document.querySelectorAll('[role=tab]')];
+tabs.forEach(t => t.addEventListener('click', () => {
+  tabs.forEach(o => {
+    const on = o === t;
+    o.setAttribute('aria-selected', on);
+    document.getElementById(o.getAttribute('aria-controls')).hidden = !on;
+  });
+}));
+
+document.querySelectorAll('form').forEach(f => f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = f.querySelector('.err'), btn = f.querySelector('button[type=submit]');
+  err.hidden = true;
+  if (!FORM_EMAIL || FORM_EMAIL.includes('example.com')) {
+    err.textContent = 'Sign-ups aren\u2019t switched on yet. Site owner: set FORM_EMAIL in index.html.';
+    err.hidden = false; return;
+  }
+  const data = Object.fromEntries(new FormData(f));
+  if (data._honey) return;               // bot filled the hidden field
+  delete data._honey;
+  const kind = f.dataset.kind;
+  const payload = { 'Signed up as': kind, ...data,
+    _subject: `New Tradepost ${kind.toLowerCase()} sign-up: ${data.name}`,
+    _template: 'table', _captcha: 'false' };
+  const label = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(FORM_EMAIL), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.success === false || j.success === 'false') throw new Error(j.message || 'failed');
+    document.querySelector('.tabs').hidden = true;
+    document.querySelectorAll('[role=tabpanel]').forEach(p => p.hidden = true);
+    document.getElementById('done-msg').textContent = kind === 'Pro'
+      ? 'Thanks! We\u2019ll be in touch before launch to set up your free founding listing.'
+      : 'Thanks! We\u2019ll email you as soon as Tradepost pros are available near you.';
+    document.getElementById('done').hidden = false;
+  } catch (ex) {
+    err.textContent = 'Something went wrong. Please try again in a minute.';
+    err.hidden = false; btn.disabled = false; btn.textContent = label;
+  }
+}));
+</script>
 </body>
 </html>
